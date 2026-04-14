@@ -1,0 +1,7 @@
+.env
+config_cpython-314.pyc
+tools_cpython-314.pyc
+__pycache__/
+*.pyc
+settings_local.json
+*.log
