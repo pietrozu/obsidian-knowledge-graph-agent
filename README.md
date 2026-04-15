@@ -24,21 +24,11 @@ O Obsidian é a única fonte de verdade. Sem JSON externo, sem HTML, sem visuali
 pip install -r requirements.txt
 ```
 
-### Instalar o Obsidian CLI
+### Sobre o Obsidian CLI
 
-```bash
-# macOS / Linux (npm)
-npm install -g obsidian-cli
+O agente usa leitura direta de arquivos `.md` via Python puro (fallback). Nenhum CLI externo é necessário para rodar o projeto.
 
-# Ou via pip (se disponível)
-pip install obsidian-cli
-```
-
-Verifique a instalação:
-
-```bash
-obsidian-cli --version
-```
+O npm `obsidian-cli` e o pip `obsidian-cli` foram investigados e não oferecem os comandos `search`, `read` ou `tags` necessários. A arquitetura em `tools.py` está preparada para migrar para CLI quando disponível — basta que `OBSIDIAN_CLI_AVAILABLE` retorne `True` via `shutil.which("obsidian-cli")`.
 
 ### Configurar a API Key
 
@@ -95,6 +85,14 @@ knowledge-graph-agent/
 ├── requirements.txt
 ├── CLAUDE.md
 └── README.md
+```
+
+## Atalho global (Windows)
+
+Copie `scripts/al.cmd` para uma pasta no seu PATH (ex: `C:\Users\<user>\bin\`) para chamar o agente de qualquer lugar no terminal:
+
+```cmd
+al "que padrões existem entre entrevistas e roadmap?"
 ```
 
 ## Configuração (`config.py`)
